@@ -128,7 +128,7 @@
 
                    	#my-response-iframe,
                    	#my-form {
-                   		//display: none;
+                   		display: none;
                    	}
                    	/* */
 
@@ -266,7 +266,14 @@ color: white;
 
 
 
+.buttons {
+width: calc(96vw / 3);
+height: 7vh;
+font-size: 7vw;
+background: silver;
+border-radius: 5px;
 
+}
 
 
 
@@ -339,14 +346,6 @@ color: white;
                        justify-content: center;
                    }
 
-#submit {
-width: 5vw;
-height: 5vh;
-}
-
-
-
-
 
                 
                 
@@ -362,12 +361,12 @@ height: 5vh;
   //min-height: 100vh;
   
   max-height: 50vh;
-  padding-top: 2vh;
+  padding-top: 1vh;
   
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg,oklch(0.23 0.015 160),oklch(0.17 0.012 170));
+  //background: linear-gradient(180deg,oklch(0.23 0.015 160),oklch(0.17 0.012 170));
   --brand: oklch(0.75 0.17 145);
   font-family: 'Segoe UI',system-ui,sans-serif;
   color: oklch(0.9 0.01 150);
@@ -382,7 +381,7 @@ height: 5vh;
   align-content: center;
   gap: 26px;
   border-radius: 20px;
-  background: linear-gradient(180deg,oklch(0.23 0.015 160),oklch(0.17 0.012 170));
+  //background: linear-gradient(180deg,oklch(0.23 0.015 160),oklch(0.17 0.012 170));
   overflow: hidden;
 }
 
@@ -566,13 +565,11 @@ height: 5vh;
             <!-- spacer -->
 
             <div class="spacer1vh"></div>
+             <button id="minus" class="buttons" onclick="minus()">-</button>
+             <button id="submit" class="buttons" onclick="submitForm()">submit</button>
+             <button id="plus" class="buttons" onclick="plus()">+</button>
             
-            
-            <button id="submit" onclick="submitForm()">submit</button>
-            
-            
-            
-            
+           
 
             <!-- numberpad -->
             <!--
@@ -1087,7 +1084,12 @@ height: 5vh;
 
 
 /* dial */
-(() => {
+
+var setVal;
+
+
+function main() {
+//(() => {
   const MAX = 50;
   const root = document.querySelector('.ccm-08');
   const knob = root.querySelector('.ccm-08__knob');
@@ -1100,7 +1102,7 @@ height: 5vh;
   }
   const tickEls = [...ticks.children];
   let val = 31;
-  const setVal = (v) => {
+  setVal = (v) => {
     val = Math.max(0, Math.min(MAX, Math.round(v)));
     knob.style.setProperty('--val', val);
     knob.setAttribute('aria-valuenow', val);
@@ -1140,9 +1142,14 @@ height: 5vh;
   setVal(31);
   
 
+
+
+
+
+  }
+  main();
   
-  
-})();
+//})();
 
 
 
@@ -1162,9 +1169,33 @@ document.getElementById("strokes" + currententry).innerText = t;
 };
 
 
+function plus() {
+console.log("in plus");
+
+var currently = parseInt(document.getElementById("test").innerText);
+console.log(currently);
+setVal(currently++);
+console.log(currently);
 
 
+document.getElementById("strokes" + currententry).innerText = currently;
+document.getElementById("test").innerText = currently;
 
+}
+
+function minus() {
+console.log("in minus");
+
+var currently = parseInt(document.getElementById("test").innerText);
+console.log(currently);
+setVal(currently--);
+console.log(currently);
+
+
+document.getElementById("strokes" + currententry).innerText = currently;
+document.getElementById("test").innerText = currently;
+
+}
 
 
 
