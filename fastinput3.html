@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+        <title>turkey2027</title>
+        <meta content="Bryan M" name="author" />
+        <meta name="theme-color" content="indigo" />
+        <meta name="robots" content="noindex" />
+        <link href="originalgolf.svg" rel="icon" type="image/x-icon" />
+        <link rel="apple-touch-icon" sizes="180x180" href="originalgolf.svg" />
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+        <link href="https://fonts.googleapis.com/css?family=Kalam" rel="stylesheet" />
+        <style>
+
+                   	/* icon color #bef081 */
+
+                   	* {
+                   		margin: 0;
+                   		padding: 0;
+                   		box-sizing: border-box;
+                   	}
+
+                   	html {
+                   		//height: 100vh;
+                   		width: 100vw;
+                   	}
+
+                   	body {
+                        overflow: hidden;
+                   		font-family: Arial, Helvetica, sans-serif;
+                   		font-size: 3vh;
+                   		background: black;
+                   		height: 100%;
+                   		width: 100%;
+                   	}
+                   	/* dropdown */
+
+                   	#dropbtn {
+                   		color: white;
+                   		background: black;
+                   		height: 100%;
+                     width:100%;
+                   		display: flex;
+                   		justify-content: center;
+                   		align-items: center;
+                   		border-radius: 10px;
+                     border: 5px solid gray;
+                   	}
+
+                   	.dropdown, .statsdropdown {
+                   		position: relative;
+                   		display: inline-block;
+                   	}
+
+                   	.dropdown-content, .statsdropdown-content {
+                      		display: none;
+                   		position: absolute;
+                   		background-color: black;
+                   		min-width: 160px;
+                   		overflow: auto;
+                   		z-index: 1;
+                   		border-radius: 5px;
+                   		box-shadow: 10px 10px 25px black;
+                   		max-height: 85vh;
+                   	}
+
+                   	.dropdown-content a, .statsdropdown-content a {
+                   		color: black;
+                   		font-size: 4vh;
+                   		background: whiteSmoke;
+                   		padding: 9px 16px;
+                   		text-decoration: none;
+                   		display: block;
+                   		border: 1px solid gray;
+                   		border-radius: 5px;
+                   	}
+
+                   	.show {
+                   		display: block;
+                   	}
+                   	/* end of dropdown */
+
+
+                   	/* highlights selected player */
+
+                   	.highlight {
+                   		color: white;
+                   		background: dodgerBlue;
+                   	}
+
+                   	.scorelow {
+                   		font-size: 4vh;
+                   		color: lime;
+                   		display: inline-block;
+                   		border: 1px solid Gray;
+                   		text-align: center;
+                   		font-family: Arial, Helvetica, sans-serif;
+                   		border-radius: 5px;
+                   	}
+                   	/* highlights keyboard score pressed */
+
+                   	.scorehigh {
+                   		font-size: 4vh;
+                   		color: white;
+                   		display: inline-block;
+                   		border: 5px solid Gray;
+                   		text-align: center;
+                   		font-family: Arial, Helvetica, sans-serif;
+                   		border-radius: 5px;
+                   		background: dodgerBlue;
+                   	}
+
+                   	#popuppanel {
+                   		background-color: #ddd;
+                   		font-size: 3vh;
+                   		display: inline-block;
+                   		border-radius: 3px;
+                   		border: 1px solid #aaa;
+                   		padding: 10px;
+                   		margin: 5vw;
+                   		text-align: center;
+                   		width: 80vw;
+
+                   		cursor: pointer;
+                   	}
+                   	/* hide forms */
+
+                   	#my-response-iframe,
+                   	#my-form {
+                   		//display: none;
+                   	}
+                   	/* */
+
+                   	.child-one {
+                   		height: 7vh;
+                   		font-size: 3vh;
+
+                     display: flex;
+                   	}
+
+                   
+
+
+                   
+                  
+
+                   	.submit {
+                   		font-size: 100%;
+                   		color: white;
+                   		//background: dodgerBlue;
+                   		height: 100%;
+                   		line-height: 10vh;
+                   		text-align: center;
+                   	}
+
+
+
+
+                   	#sending {
+                   		position: relative;
+                   		background: black;
+                   	}
+
+
+
+                       tr {
+                           text-align: center;
+                       }
+                       td {
+                           width: calc(100vw/6);
+                           height: 7vh;
+                       }
+                       .head {
+                           font-size: 2vh;
+                       }
+
+                       #hole1,
+                       #hole2,
+                       #hole3,
+                       #hole4,
+                       #hole5,
+                       #hole6,
+                       #hole7,
+                       #hole8,
+                       #hole9,
+                       #hole10,
+                       #hole11,
+                       #hole12,
+                       #hole13,
+                       #hole14,
+                       #hole15,
+                       #hole16,
+                       #hole17,
+                       #hole18 {
+                           color: cyan;
+                       }
+
+                       #mainscreenpoints ,
+                       #back9points {
+                           border: 1px solid cyan;
+                       }
+
+
+                       #score1,
+                       #score2,
+                       #score3,
+                       #score4,
+                       #score5,
+                       #score6,
+                       #score7,
+                       #score8,
+                       #score9 {
+                           //margin: 3vh;
+                           width: calc(100vw / 3);
+                           color: lime;
+                           border-radius: 10px;
+                           border: 5px solid gray;
+                           height:12vh;
+                           font-size: 10vw;
+
+                       }
+
+                      #acceptpanel, #statspanel {
+                          display: none;
+                          position: fixed;
+                          //top: 20vh;
+
+                          bottom: 5vh;
+                          //left: 2vw;
+                          //right: 20vw;
+
+                        border: 1px silver solid;
+                          background: black;
+                          color: white;
+                          font-size: 4vw;
+                          padding: 5vw;
+                          border-radius: 5px;
+                          text-align: center;
+
+                          margin-left: 14vw;
+                          //margin-right: 5vw;
+                          //margin: auto;
+                          //width: 80vw;
+                          //height: 40vh;
+
+                          //opacity: 1;
+
+                      }
+
+                   .button1 {
+                       width: 25vw;
+                       height: 10vh;
+                       text-align: center;
+                       //padding: 2vw;
+                      font-size: 4vw;
+                       border-radius: 5px;
+                       //margin: 5vw;
+                       background: silver;
+                   }
+
+            
+#strokes1, #strokes2, #strokes3, #strokes4, #strokes5 {
+color: white;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   /* for each day */
+                   #createplayerlist {
+                       text-align: center;
+                       color: white;
+                       font-size: 4vh;
+                       height: auto;
+                       display: block;
+                   }
+
+                   .team {
+                       //position: absolute;
+                       width: 90%;
+                       height: 5vh;
+                       margin-left: 5%;
+                       margin-top: 2%;
+                       margin-bottom: 2%;
+                       background: rgba(105, 105, 105, 0.8);
+                       box-shadow: 0 3px 5px black;
+                       display: flex;
+                       align-items: center;
+                       transition-property: top;
+                       transition-duration: 1500ms;
+                       border-radius: 10px;
+                       transition-timing-function: cubic-bezier(
+                           0.68,
+                           -0.55,
+                           0.265,
+                           1.55
+                       );
+                       border: 4px solid rgba(255, 255, 255, 0.3);
+                       background-clip: padding-box;
+                   }
+
+                   .name {
+                       //height: 50%;
+                       width: 30%;
+                       display: flex;
+                       align-items: center;
+                       justify-content: left;
+                       font-size: 1.3rem;
+                       color: white;
+                       font-weight: 400;
+                       text-transform: capitalize;
+                   }
+
+                   .scores {
+                       //height: 50%;
+                       width: 12%;
+                       font-size: 1.3rem;
+                       color: white;
+                       font-weight: 400;
+                       display: flex;
+                       text-align: center;
+                       justify-content: center;
+                   }
+
+#submit {
+width: 5vw;
+height: 5vh;
+}
+
+
+
+
+
+                
+                
+                /* dial css */
+                .ccm-08, .ccm-08 *, .ccm-08 *::before, .ccm-08 *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.ccm-08 {
+  width: 100%;
+  //min-height: 100vh;
+  
+  max-height: 50vh;
+  padding-top: 2vh;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg,oklch(0.23 0.015 160),oklch(0.17 0.012 170));
+  --brand: oklch(0.75 0.17 145);
+  font-family: 'Segoe UI',system-ui,sans-serif;
+  color: oklch(0.9 0.01 150);
+}
+
+.ccm-08__stage {
+  width: 100%;
+  //height: 100vh;
+  max-height: 50vh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 26px;
+  border-radius: 20px;
+  background: linear-gradient(180deg,oklch(0.23 0.015 160),oklch(0.17 0.012 170));
+  overflow: hidden;
+}
+
+.ccm-08__deck {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: grid;
+  place-items: center;
+}
+
+.ccm-08__ticks {
+  position: absolute;
+  inset: 0;
+}
+
+.ccm-08__ticks i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 9px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: oklch(0.45 0.02 160);
+  transform: rotate(var(--t)) translateY(-116px);
+  transition: background .2s;
+}
+
+.ccm-08__ticks i.is-lit {
+  background: var(--brand);
+  box-shadow: 0 0 8px oklch(0.75 0.17 145 / .7);
+}
+
+.ccm-08__knob {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  background: conic-gradient(from 225deg,var(--brand) calc(var(--val,31) * 270deg / 50),oklch(0.32 0.015 160 / .6) calc(var(--val,31) * 270deg / 50) 270deg,transparent 270deg);
+  display: grid;
+  place-items: center;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ccm-08__knob:active {
+  cursor: grabbing;
+}
+
+.ccm-08__knob:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 6px;
+}
+
+.ccm-08__cap {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%,oklch(0.36 0.015 160),oklch(0.24 0.012 165) 70%);
+  box-shadow: 0 14px 30px -10px oklch(0 0 0 / .7),inset 0 1px 0 oklch(1 0 0 / .14),inset 0 -6px 14px oklch(0 0 0 / .4);
+  rotate: calc(135deg + var(--val,31) * 5.4deg + 90deg);
+}
+
+.ccm-08__pip {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 12px oklch(0.75 0.17 145 / .9);
+}
+
+.ccm-08__readout {
+  position: absolute;
+  bottom: -8px;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ccm-08__val {
+  font-size: 50px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.ccm-08__readout span {
+  font-size: 14px;
+  color: oklch(0.6 0.03 155);
+}
+
+.ccm-08__label {
+  position: absolute;
+  top: -4px;
+  font-size: 11px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: oklch(0.6 0.03 155);
+}
+
+.ccm-08__hint {
+  font-size: 13px;
+  color: oklch(0.6 0.03 155);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ccm-08 * {
+    transition-duration: .01s !important;
+  }
+}
+                
+                
+                
+                
+                  
+
+        </style>
+    </head>
+    <body>
+        <div id="selectplayer">
+            <!-- scoreentry -->
+            <div class="child-one">
+                <div onclick="toggleDropdown()" class="dropbtn" id="dropbtn">select player</div>
+
+                <div id="playersDropdown" class="dropdown-content"></div>
+            </div>
+        </div>
+
+        
+
+        
+
+        <!-- spacer -->
+        <div class="spacer1vh"></div>
+
+        <!-- popup accept panel -->
+        <div id="acceptpanel">
+            <span id="playerx"></span>
+            <br /><br />
+
+            Accept to save or Reject to re-edit.
+            <br /><br />
+            <button class="button1" onclick="rejectButton()">Reject</button>
+            <button class="button1" onclick="acceptButton()">Accept</button>
+        </div>
+
+        <!-- numbers grid -->
+        <div id="mainscreen">
+            <table class="table" border="1" style="height: 85%; width: 100%">
+                <tbody>
+                    <tr>
+                        <td id="hole1" onclick="resethole(this.id)">score</td>
+                        <td id="strokes1">0</td>
+                    </tr>
+                    <tr>
+                        <td id="hole2" onclick="resethole(this.id)">countback 9</td>
+                        <td id="strokes2">0</td>
+                    </tr>
+                    <tr>
+                        <td id="hole3" onclick="resethole(this.id)">countback 6</td>
+                        <td id="strokes3">0</td>
+                    </tr>
+                    <tr>
+                        <td id="hole4" onclick="resethole(this.id)">countback 3</td>
+                        <td id="strokes4">0</td>
+                    </tr>
+                    <tr>
+                        <td id="hole5" onclick="resethole(this.id)">countback 1</td>
+                        <td id="strokes5">0</td>
+                    </tr>
+                </tbody>
+            </table>
+            <!-- spacer -->
+
+            <div class="spacer1vh"></div>
+            
+            
+            <button id="submit" onclick="submitForm()">submit</button>
+            
+            
+            
+            
+
+            <!-- numberpad -->
+            <!--
+            <table class="table" border="0" style="height: 85%; width: 100%">
+                <tbody>
+                    <tr>
+                        <td colspan="2" id="score1" onclick="numberScore(this.id)">1</td>
+                        <td colspan="2" id="score2" onclick="numberScore(this.id)">2</td>
+                        <td colspan="2" id="score3" onclick="numberScore(this.id)">3</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" id="score4" onclick="numberScore(this.id)">4</td>
+                        <td colspan="2" id="score5" onclick="numberScore(this.id)">5</td>
+                        <td colspan="2" id="score6" onclick="numberScore(this.id)">6</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" id="score7" onclick="numberScore(this.id)">7</td>
+                        <td colspan="2" id="score8" onclick="numberScore(this.id)">8</td>
+                        <td colspan="2" id="score9" onclick="numberScore(this.id)">9</td>
+                    </tr>
+                </tbody>
+            </table>
+            -->
+            <!-- dial -->
+            
+            <section class="ccm-08" aria-label="Rotary dial control demo">
+  <div class="ccm-08__stage">
+    <div class="ccm-08__deck">
+      <div class="ccm-08__ticks" aria-hidden="true"></div>
+      <div class="ccm-08__knob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="50" aria-valuenow="31" aria-valuetext="31">
+        <span class="ccm-08__cap"><i class="ccm-08__pip"></i></span>
+      </div>
+      <p class="ccm-08__readout"><output class="ccm-08__val" id="test" onclick="test()">31</output></p>
+      <p class="ccm-08__label"></p>
+    </div>
+    <p class="ccm-08__hint"></p>
+  </div>
+</section>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+        </div>
+        <!--end of front 9 -->
+        
+       <!--
+     https://docs.google.com/forms/d/e/1FAIpQLSeabMfNlyrkFbnjhoI6aCh1aJD8D0gMAgig3nNKaAHxunYTcQ/viewform?usp=pp_url
+     &entry.693174004=n
+     &entry.620915683=s
+     &entry.1693107131=d
+     &entry.2003386189=9
+     &entry.674343360=6
+     &entry.198561045=3
+     &entry.843506492=1
+     
+     
+     
+     
+     https://docs.google.com/forms/d/e/1FAIpQLSeabMfNlyrkFbnjhoI6aCh1aJD8D0gMAgig3nNKaAHxunYTcQ/viewform?usp=pp_url
+     &entry.693174004=n
+     &entry.620915683=s
+     &entry.1693107131=d
+     &entry.2003386189=9
+     &entry.674343360=6
+     &entry.198561045=3
+     &entry.843506492=1
+     
+     
+       -->
+        
+
+        <form
+            action="https://docs.google.com/forms/d/e/1FAIpQLSeabMfNlyrkFbnjhoI6aCh1aJD8D0gMAgig3nNKaAHxunYTcQ/formResponse"
+            id="my-form"
+            method="post"
+            name="my-form"
+            target="my-response-iframe">
+            <!-- name -->
+            <input id="mx693174004" name="entry.693174004" type="text" value="default" />
+            <!-- score -->
+            <input id="mx620915683" name="entry.620915683" type="text" value="default" />
+            <!-- day -->
+            <input id="mx1693107131" name="entry.1693107131" type="text" value="default" />
+            <!-- c9 -->
+            <input id="mx2003386189" name="entry.2003386189" type="text" value="default" />
+            <!-- c6 -->
+            <input id="mx674343360" name="entry.674343360" type="text" value="default" />
+            <!-- c3 -->
+            <input id="mx198561045" name="entry.198561045" type="text" value="default" />
+            <!-- c1 -->
+            <input id="mx843506492" name="entry.843506492" type="text" value="default" />
+            
+
+            <input type="submit" />
+        </form>
+        <!-- google iframe inserted here - invisible -->
+        <iframe
+            title="roundinput"
+            height="0"
+            id="my-response-iframe"
+            name="my-response-iframe"
+            src="https://docs.google.com/forms/d/e/1FAIpQLSeabMfNlyrkFbnjhoI6aCh1aJD8D0gMAgig3nNKaAHxunYTcQ/viewform?embedded=true"
+            width="0">
+        </iframe>
+
+        <script>
+            // prevent default img menu of options
+            
+            /*
+          document.addEventListener("contextmenu", (event) => {
+          	event.preventDefault();
+          });
+*/
+          //=================================================================================
+          // this runs on startup or reload
+          //
+          //=================================================================================
+          // declare global variables
+
+          var currententry = 1;
+
+          var selectedplayer = 1;
+          // highlight first player entry
+          //	document.getElementById("p1name").classList.add("highlight");
+          var arrCourse = [];
+          //var arrHcps = [];
+          //var arrPlayers = [];
+          var arrBirdies = [];
+          var arrStatsData = [];
+          //var arrLadies = [];
+          var arrOptions = [];
+          var oldArrOptions = [];
+          var arrPlayersDropdown = [];
+          var arrHcpsDropdown = [];
+          var compcourse = "none";
+          var compdate = "";
+          var shotsscore = "";
+
+          // declare global variables
+          var hcp = "0";
+          var player = "select player";
+          var comp;
+          var course = "";
+          var arrOptions = [];
+          var hcplist = "";
+          var msglist = "";
+          var msglistcount = 0;
+          var player1name = "player 1";
+
+          var player1hcp = "?";
+          var fullday = "";
+          //var datastream;
+          var player1teecolor = "yellow";
+
+          var whichhole = 1;
+          var frontp1 = 0;
+          var frontp2 = 0;
+          var frontp3 = 0;
+          var backp1 = 0;
+          var backp2 = 0;
+          var backp3 = 0;
+          var allp1 = 0;
+          var allp2 = 0;
+          var allp3 = 0;
+          var fronttxt9 = "";
+          var backtxt9 = "";
+          var alltxt18 = "";
+          var winspercent = 0;
+          var scorelist = "";
+
+          var data;
+
+          var currentday;
+
+          //==============================================================
+          // data may change so retrieve it on each occasion
+          //==============================================================
+          // retrieve arrays
+
+          dd = new Date();
+          day = dd.getDay();
+          date = dd.getDate();
+          month = dd.getMonth();
+          days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+          months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+          //============================================
+         
+          fullday = days[day] + " " + date + " " + months[month];
+          currentday = days[day];
+
+          //===========================
+          // this code runs at startup
+          //===========================
+          //change wording to show downloading, change back when complete
+          document.getElementById("dropbtn").innerText = "searching ...";
+          getData4Dropdown();
+
+          // need to set up a couple of arrays from the data in google sheets
+          async function getData4Dropdown() {
+          	datastream = await fetch("https://opensheet.elk.sh/1M3WzfRQsm-0d6I7VV_a8aEz-t5gv7Cgs3lVIs_WoOLc/hcps");
+
+          	if (!datastream.ok) {
+          		const message = `An error has occured: ${datastream.status}`;
+          		//throw new Error(message);
+          		alert("error: " + message);
+          	} else {
+          		var resultsarray = await datastream.json();
+          		// split into separate arrays
+          		arrPlayersDropdown = resultsarray.map((d) => d.players);
+          		arrHcpsDropdown = resultsarray.map((d) => d.hcps);
+
+          		// remove null items
+          		arrPlayersDropdown = arrPlayersDropdown.filter(function(el) {
+          			return el != null;
+          		});
+          		arrHcpsDropdown = arrHcpsDropdown.filter(function(el) {
+          			return el != null;
+          		});
+
+          		// remove empty items
+          		arrPlayersDropdown = arrPlayersDropdown.filter(function(el) {
+          			return el != "";
+          		});
+          		arrHcpsDropdown = arrHcpsDropdown.filter(function(el) {
+          			return el != "";
+          		});
+
+          		// put correct wording back - signifies download completed
+          		document.getElementById("dropbtn").innerText = "select player";
+
+          		start();
+          	}
+          }
+
+          //=============================================================
+          //=============================================================
+          // function start()
+          // - initialise everything and do checks etc.
+          //=============================================================
+          function start() {
+          	// create options array for dropdown
+          	for (var i = 0; i < arrPlayersDropdown.length; i++) {
+          		x = arrPlayersDropdown[i];
+          		arrOptions.push([x, 0]);
+          	}
+
+          	// create player dropdown
+          	var select = document.getElementById("playersDropdown");
+          	// this is what is created
+          	//<a id="myLink1" href="#" onclick='dropSelected(this.innerText);return false;'>Graham Airey</a>
+          	//
+          	for (var i = 0; i < arrOptions.length; i++) {
+          		var el = document.createElement("a");
+          		el.id = "myLink" + i;
+          		el.setAttribute("onclick", "dropSelected(this.innerText);return false;");
+          		el.setAttribute("href", "#");
+          		el.innerText = arrOptions[i][0];
+          		select.appendChild(el);
+          	}
+          } // end function start()
+
+          // Close the dropdown if the user clicks outside of it
+          window.onclick = function(event) {
+          	if (!event.target.matches(".dropbtn")) {
+          		var dropdowns = document.getElementsByClassName("dropdown-content");
+          		var i;
+          		for (i = 0; i < dropdowns.length; i++) {
+          			var openDropdown = dropdowns[i];
+          			if (openDropdown.classList.contains("show")) {
+          				openDropdown.classList.remove("show");
+          			}
+          		}
+          	}
+          };
+
+          //=============================================================
+          // functions - run when called
+          //=============================================================
+
+          //=============================================================
+          // function dropSelected(playerName)
+          // - selects player
+          //=============================================================
+          // name selected, do stuff
+          function dropSelected(playerName) {
+          	//console.log(playerName)
+
+          	// retrieve dropdown info
+          	for (var k = 0; k < arrPlayersDropdown.length; k++) {
+          		if (arrPlayersDropdown[k] == playerName) {
+          			//found = true;
+          			//pos = k;
+          			hcp = arrHcpsDropdown[k];
+          			player1hcp = Math.round(hcp);
+          			player1name = playerName;
+          			// change "select player to course
+          			document.getElementById("dropbtn").innerText =
+          				player1name + " " + player1hcp + ":  " + currentday; //  days[day];
+          		}
+          	}
+
+          	// close dropdown
+          	var dropdowns = document.getElementsByClassName("dropdown-content");
+          	var i;
+          	for (i = 0; i < dropdowns.length; i++) {
+          		var openDropdown = dropdowns[i];
+          		if (openDropdown.classList.contains("show")) {
+          			openDropdown.classList.remove("show");
+          		}
+          	}
+
+          	
+          	document.getElementById("hole1").style.color = "black";
+          	document.getElementById("hole1").style.background = "lime";
+
+          	
+          }
+          //=============================================================
+          // function toggleDropdown()
+          // - show player name choices
+          //=============================================================
+          function toggleDropdown() {
+          	// When the user clicks on the button, toggle between hiding and showing the dropdown content
+          	document.getElementById("playersDropdown").classList.toggle("show");
+          }
+          //=================================================================================
+          // function numberScore(id)
+          // - enter player score and move on
+          //
+          // score
+          // cb9
+          // cb6
+          // cb3
+          // cb1
+          //
+          //=================================================================================
+          function numberScore(id) {
+          	// id is number button pressed eg. score5
+          	// move onto first hole
+          	currententry++;
+          	// set nextentry for highlight
+          	nextentry = currententry;
+          	nextentry++;
+          	if (nextentry >= 5) {
+          		nextentry = 5;
+          	}
+
+          	// color the hole
+          	for (var i = 1; i <= 5; i++) {
+          		document.getElementById("hole" + i).style.color = "cyan";
+          		document.getElementById("hole" + i).style.background = "black";
+          	}
+          	document.getElementById("hole" + nextentry).style.color = "black";
+          	document.getElementById("hole" + nextentry).style.background = "lime";
+
+// put scores and points in current hole
+                    document.getElementById("strokes" + currententry).innerText = id.replace("score", "");
+
+          	// update totals and show accept panel
+          	if (currententry >= 5) {
+          		currententry = 5;
+          		var total18points =
+          			parseInt(document.getElementById("mainscreenpoints").innerText) +
+          			parseInt(document.getElementById("back9points").innerText);
+
+          		document.getElementById("playerx").innerHTML = player1name + " " + total18points + " points";
+
+          		document.getElementById("acceptpanel").style.display = "block";
+          	}
+          }
+          //=============================================================
+          // function resethole(id)
+          // - allow restart of score entry from a point
+          //=============================================================
+          function resethole(id) {
+          	// reset hole current selection
+          	for (var i = 1; i <= 5; i++) {
+          		document.getElementById("hole" + i).style.color = "cyan";
+          		document.getElementById("hole" + i).style.background = "black";
+          	}
+          	currententry = id.replace("hole", "");
+          	document.getElementById("hole" + currententry).style.color = "black";
+          	document.getElementById("hole" + currententry).style.background = "lime";
+          	//currententry--;
+          	// recalc totals
+          	//totalScores();
+          }
+          
+
+          //=============================================================
+          // function submitForm()
+          // - send info from HTML form to google form
+          //=============================================================
+          function submitForm() {
+          	// player name
+          	document.getElementById("mx693174004").value = player1name;
+          	// score
+          	document.getElementById("mx620915683").value = document.getElementById("strokes1").innerText;
+          	// day
+          	document.getElementById("mx1693107131").value = currentday; //days[day];
+          	
+          	// cb9
+          	document.getElementById("mx2003386189").value = document.getElementById("strokes2").innerText;
+          	// cb6
+          	document.getElementById("mx674343360").value = document.getElementById("strokes3").innerText;
+          	// cb3
+          	document.getElementById("mx198561045").value = document.getElementById("strokes4").innerText;
+          	// cb1
+          	document.getElementById("mx843506492").value = document.getElementById("strokes5").innerText;
+          	
+    /*
+    
+    
+  
+     
+     https://docs.google.com/forms/d/e/1FAIpQLSeabMfNlyrkFbnjhoI6aCh1aJD8D0gMAgig3nNKaAHxunYTcQ/viewform?usp=pp_url
+     &entry.693174004=n
+     &entry.620915683=s
+     &entry.1693107131=d
+     &entry.2003386189=9
+     &entry.674343360=6
+     &entry.198561045=3
+     &entry.843506492=1
+     
+     
+    
+    */   
+       
+       
+       
+       
+   
+
+          	//===== submit data ==========
+          	//============================
+          	document.forms[0].submit();
+          	//   document.getElementById("submit").innerText = "submit done";
+          	// vibrate if android phone or "pop" for anything else
+          	const canVibrate = window.navigator.vibrate;
+          	if (canVibrate) {
+          		window.navigator.vibrate(50);
+          	}
+
+          	setTimeout(function() {
+          		location.reload();
+          	}, 500);
+          }
+
+          function resetInput() {
+          	location.reload();
+          }
+
+          function acceptButton() {
+          	document.getElementById("acceptpanel").style.display = "none";
+          	submitForm();
+          }
+
+          function rejectButton() {
+          	document.getElementById("acceptpanel").style.display = "none";
+          }
+
+          function clearForm() {
+          	// reset each hole
+          	for (var i = 1; i < arrTemp; i++) {
+          		document.getElementById(arrTemp[i]).innerText = "0";
+          	}
+          }
+
+          
+
+          function acceptButton() {
+          	document.getElementById("acceptpanel").style.display = "none";
+          	submitForm();
+          }
+
+          function rejectButton() {
+          	document.getElementById("acceptpanel").style.display = "none";
+          }
+
+          function clearForm() {
+          	// reset each hole
+          	for (var i = 1; i <= 18; i++) {
+          		document.getElementById("strokes" + i).innerText = "0";
+          		document.getElementById("points" + i).innerText = "0";
+          	}
+
+          	document.getElementById("mainscreenstrokes").innerText = "0";
+          	document.getElementById("back9strokes").innerText = "0";
+          	document.getElementById("mainscreenpoints").innerText = "0";
+          	document.getElementById("back9points").innerText = "0";
+
+          	currententry = 1;
+          	document.getElementById("hole18").style.background = "black";
+          	document.getElementById("hole18").style.color = "cyan";
+
+          	document.getElementById("strokes" + currententry).style.color = "white";
+          	document.getElementById("strokes" + currententry).style.background = "black";
+
+          	currententry--;
+          	// recalc totals
+          	totalScores();
+          }
+
+
+/* dial */
+(() => {
+  const MAX = 50;
+  const root = document.querySelector('.ccm-08');
+  const knob = root.querySelector('.ccm-08__knob');
+  const out = root.querySelector('.ccm-08__val');
+  const ticks = root.querySelector('.ccm-08__ticks');
+  for (let t = 0; t <= 27; t++) {
+    const i = document.createElement('i');
+    i.style.setProperty('--t', (135 + t * 10 + 90) + 'deg');
+    ticks.append(i);
+  }
+  const tickEls = [...ticks.children];
+  let val = 31;
+  const setVal = (v) => {
+    val = Math.max(0, Math.min(MAX, Math.round(v)));
+    knob.style.setProperty('--val', val);
+    knob.setAttribute('aria-valuenow', val);
+    knob.setAttribute('aria-valuetext', String(val));
+    out.textContent = val;
+    tickEls.forEach((el, k) => el.classList.toggle('is-lit', k / 27 * MAX <= val));
+    
+    
+      test();
+    
+    
+  };
+  const fromPointer = (e) => {
+    const r = knob.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - (r.top + r.height / 2);
+    let deg = Math.atan2(dy, dx) * 180 / Math.PI;
+    deg = (deg - 135 + 360) % 360;
+    if (deg > 270) deg = deg < 315 ? 270 : 0;
+    setVal(deg / 270 * MAX);
+  };
+  knob.addEventListener('pointerdown', (e) => {
+    knob.setPointerCapture(e.pointerId); fromPointer(e);
+    const move = (ev) => fromPointer(ev);
+    knob.addEventListener('pointermove', move);
+    knob.addEventListener('pointerup', () => knob.removeEventListener('pointermove', move), { once: true });
+  });
+  knob.addEventListener('wheel', (e) => { e.preventDefault(); setVal(val + (e.deltaY < 0 ? 1 : -1)); }, { passive: false });
+  knob.addEventListener('keydown', (e) => {
+    const map = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 };
+    if (e.key in map) { e.preventDefault(); setVal(val + map[e.key]); }
+    if (e.key === 'Home') setVal(0);
+    if (e.key === 'End') setVal(MAX);
+    
+    
+  });
+  setVal(31);
+  
+
+  
+  
+})();
+
+
+
+
+
+
+function test() {
+var t = document.getElementById("test").innerText
+//alert("test " + t);
+//document.getElementById("strokes1").innerText = t;
+console.log("currententry = " + currententry);
+document.getElementById("strokes" + currententry).innerText = t;
+
+
+
+
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          /*
+          https://docs.google.com/forms/d/e/1FAIpQLSdoRfF2ls0eDCMa04Eq-BdoiBuboUWyxDInS0y8RVjazKXAQg/viewform?usp=pp_url
+          &entry.693174004=name
+          &entry.620915683=score
+          &entry.1693107131=day
+          &entry.2003386189=birdies
+
+          &entry.674343360=h1
+          &entry.198561045=h2
+          &entry.843506492=h3
+          &entry.169380928=h4
+          &entry.737864114=h6
+          &entry.1571961784=h6
+          &entry.471096160=h7
+          &entry.126201380=h8
+          &entry.778564770=h9
+          &entry.1597010693=h10
+          &entry.1187649921=h11
+          &entry.1538253026=h12
+          &entry.1346124026=h13
+          &entry.40855502=h14
+          &entry.1197406545=h15
+          &entry.2014527734=h16
+          &entry.839612202=h17
+          &entry.2069238611=h18
+
+          &entry.863123802=p1
+          &entry.909665606=p2
+          &entry.559953478=p3
+          &entry.553966355=p4
+          &entry.544592194=p5
+          &entry.257972239=p6
+          &entry.215646764=p7
+          &entry.1925588416=p8
+          &entry.1592088012=p9
+          &entry.367122893=p10
+          &entry.1977397574=p11
+          &entry.561835634=p12
+          &entry.520203825=p13
+          &entry.1943641728=p14
+          &entry.2086437733=p15
+          &entry.61441653=p16
+          &entry.1214112516=p17
+          &entry.1238567880=p18
+          */
+        </script>
+    </body>
+</html>
